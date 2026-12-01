@@ -22,3 +22,8 @@ variable "region_code" {
   type        = string
   description = "The region code for this cluster"
 }
+
+variable "chart_version" {
+  type        = string
+  description = "The aws-efs-csi-driver Helm chart version to install"
+}

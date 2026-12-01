@@ -1,6 +1,6 @@
 module "karpenter" {
   source  = "terraform-aws-modules/eks/aws//modules/karpenter"
-  version = "21.25.0" // pinned to match the version used by the root `kubernetes` module
+  version = "21.30.2" // pinned to match the version used by the root `kubernetes` module
 
   cluster_name = var.cluster_name
 

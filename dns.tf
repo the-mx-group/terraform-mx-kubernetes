@@ -5,6 +5,7 @@ module "eks-external-dns" {
   cluster_identity_oidc_issuer_arn = module.kubernetes.oidc_provider_arn
   irsa_role_name_prefix            = local.cluster_name
   region = var.region
+  chart_version = local.external_dns_version
   settings = {
     "podDisruptionBudget.maxUnavailable": "1"
   }

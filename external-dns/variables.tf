@@ -24,3 +24,8 @@ variable "settings" {
   default     = null
   description = "Additional Helm sets which will be passed to the Helm chart values. Defaults to `{}`."
 }
+
+variable "chart_version" {
+  type        = string
+  description = "The external-dns Helm chart version to install"
+}

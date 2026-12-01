@@ -29,6 +29,9 @@ locals {
     "defaultRules.rules.kubeSchedulerAlerting"  = false,
     "defaultRules.rules.kubeSchedulerRecording" = false,
     "nodeSelector.kubernetes\\.io/os"           = "linux",
+    # Helm never upgrades CRDs after first install. This runs a pre-upgrade hook job that applies the
+    # chart's CRDs (operator CRDs change between chart majors) before the new operator rolls out.
+    "crds.upgradeJob.enabled" = true,
     # Pick up every ServiceMonitor, PodMonitor, Probe and PrometheusRule in any namespace, not only
     # those labeled `release: <this helm release>`, so app charts don't have to know our release name.
     "prometheus.prometheusSpec.serviceMonitorSelectorNilUsesHelmValues" = "false",
